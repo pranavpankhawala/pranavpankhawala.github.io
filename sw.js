@@ -1,7 +1,7 @@
 // Bump CACHE whenever any ASSETS entry's content or ?v= query changes —
 // this is a cache-first strategy, so a stale CACHE name means returning
 // visitors keep the old file forever until this constant changes.
-const CACHE = 'pp-v5';
+const CACHE = 'pp-v6';
 const ASSETS = [
   '/', '/index.html', '/index.css?v=23',
   '/index.js?v=3', '/theme.js?v=1', '/projects.json',

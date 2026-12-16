@@ -1,6 +1,6 @@
 # Pranav Pankhawala — Portfolio
 
-Personal portfolio website for Pranav Pankhawala, AI Automation & Cybersecurity Engineer.
+Personal portfolio website for Pranav Pankhawala, Machine Learning Engineer at Optimum Data Analytics (computer vision, edge AI and cybersecurity).
 
 Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
 
