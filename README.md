@@ -1,6 +1,6 @@
 # Pranav Pankhawala — Portfolio
 
-Personal portfolio website for Pranav Pankhawala, AI Automation & Cybersecurity Engineer.
+Personal portfolio website for Pranav Pankhawala, Machine Learning Engineer at Optimum Data Analytics (computer vision, edge AI and cybersecurity).
 
 Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
 
@@ -8,19 +8,31 @@ Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
 
 ```
 pranavpankhawala.github.io/
-├── index.html      # Markup and page structure
-├── index.css       # All styles and design tokens (8 color palettes, dark mode)
-├── index.js        # Interactive behaviour (theme, palette, nav, filters, command palette)
-└── resume.pdf      # Downloadable resume
+├── index.html            # Markup and page structure
+├── index.css             # All styles and design tokens (3 color palettes, dark mode)
+├── index.js              # Interactive behaviour (nav, project cards, command palette, etc.)
+├── theme.js              # Shared theme/palette + cursor-spotlight logic (index.html & 404.html)
+├── projects.json         # Project copy — single source, rendered into both card faces
+├── gh-stats.json         # Cached GitHub stats snapshot, refreshed by a scheduled Action
+├── 404.html              # Custom error page
+├── sw.js                 # Service worker (offline shell)
+├── manifest.json         # PWA manifest
+├── favicon.svg           # Site icon
+├── apple-touch-icon.png  # iOS home-screen icon
+├── og-image.svg          # Open Graph / social preview image
+├── robots.txt            # Crawler directives
+├── sitemap.xml           # Sitemap
+├── PranavPankhawala-Resume.pdf  # Downloadable resume
+├── LICENSE               # MIT license (source code)
+└── .github/workflows/    # CI: HTML/link validation, scheduled GitHub-stats refresh
 ```
 
 ## Features
 
-- **8 color palettes** — Forest (default), Slate, Ember, Plum, Crimson, Ocean, Sand, Mono
+- **3 color palettes** — Forest (default), Slate, Mono
 - **Dark / light mode** — respects `prefers-color-scheme`, persisted via `localStorage`
-- **Command palette** — `⌘K` / `Ctrl+K` for keyboard-driven navigation
-- **Project filter** — filter by AI / Vision or Security
-- **Grid / list view toggle** for the projects section
+- **Command palette** — `s`, `⌘K` or `Ctrl+K` for keyboard-driven navigation
+- **Flip cards** with highlights for each project
 - **Scroll-reveal animations** via `IntersectionObserver`
 - **Sticky nav** with mobile hamburger menu
 - **Copy email** button with toast feedback
@@ -31,16 +43,20 @@ pranavpankhawala.github.io/
 1. Hero
 2. About
 3. Work experience & education
-4. Capabilities
-5. Projects
-6. Publications
-7. Contact
+4. Recommendations
+5. Capabilities
+6. Projects
+7. Publications
+8. Skills & security wins
+9. Certifications
+10. Interests
+11. Contact
 
 ## Deployment
 
 The site is hosted on GitHub Pages at `pranavpankhawala.github.io`.
 
-Any push to `main` deploys automatically.
+Any push to `main` (the default branch) deploys automatically.
 
 ## Local development
 

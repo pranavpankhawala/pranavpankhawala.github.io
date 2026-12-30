@@ -1,7 +1,11 @@
-const CACHE = 'pp-v1';
+// Bump CACHE whenever any ASSETS entry's content or ?v= query changes —
+// this is a cache-first strategy, so a stale CACHE name means returning
+// visitors keep the old file forever until this constant changes.
+const CACHE = 'pp-v10';
 const ASSETS = [
-  '/', '/index.html', '/index.css', '/index.css?v=22',
-  '/index.js', '/favicon.svg', '/og-image.svg', '/resume.pdf', '/manifest.json',
+  '/', '/index.html', '/index.css?v=26',
+  '/index.js?v=4', '/theme.js?v=2', '/projects.json',
+  '/favicon.svg', '/apple-touch-icon.png', '/og-image.svg', '/PranavPankhawala-Resume.pdf', '/manifest.json',
 ];
 
 self.addEventListener('install', e => {

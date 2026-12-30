@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pranav Pankhawala — AI Automation & Cybersecurity Engineer</title>
+<title>Pranav Pankhawala — Machine Learning Engineer</title>
 <meta name="description" content="Pranav Pankhawala — AI automation & cybersecurity engineer building secure, real-time computer-vision systems for industrial environments." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pranavpankhawala.github.io" />
-<meta property="og:title" content="Pranav Pankhawala — AI Automation & Cybersecurity Engineer" />
+<meta property="og:title" content="Pranav Pankhawala — Machine Learning Engineer" />
 <meta property="og:description" content="AI & cybersecurity engineer building secure, real-time computer-vision systems for industrial automation. CNNs and YOLO on the edge." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Pranav Pankhawala — AI Automation & Cybersecurity Engineer" />
+<meta name="twitter:title" content="Pranav Pankhawala — Machine Learning Engineer" />
 <meta name="twitter:description" content="AI & cybersecurity engineer building secure, real-time computer-vision systems for industrial automation." />
 <meta property="og:image" content="https://pranavpankhawala.github.io/og-image.svg" />
 <meta name="twitter:image" content="https://pranavpankhawala.github.io/og-image.svg" />
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="manifest.json" />
 <link rel="canonical" href="https://pranavpankhawala.github.io/" />
 <meta name="theme-color" content="#4a8a5e" />
@@ -24,14 +25,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="index.css?v=22" />
+<link rel="stylesheet" href="index.css?v=26" />
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Pranav Pankhawala",
-  "jobTitle": "AI Automation & Cybersecurity Engineer",
+  "jobTitle": "Machine Learning Engineer",
+  "worksFor": { "@type": "Organization", "name": "Optimum Data Analytics" },
   "email": "pranav.pankhawala@gmail.com",
   "telephone": "+918408069188",
   "url": "https://pranavpankhawala.github.io",
@@ -54,14 +56,14 @@
 </script>
 
 </head>
-<body data-screen-label="Portfolio">
+<body>
 
 <div id="cursor-glow" aria-hidden="true"></div>
 
 <a href="#top" class="skip-link">Skip to main content</a>
 
 <!-- OPEN TO WORK BANNER -->
-<div class="otw-banner" id="otwBanner" role="status" aria-live="polite">
+<div class="otw-banner" id="otwBanner">
   <span class="otw-text">🟢 Open to AI / Vision / Security roles — Let's connect!</span>
   <a href="#contact" class="otw-link">Get in touch ↗</a>
   <button class="otw-close" id="otwClose" aria-label="Dismiss banner">×</button>
@@ -70,7 +72,7 @@
 <div id="scroll-progress"></div>
 
 <!-- NAV -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="Primary">
   <div class="shell nav-inner">
     <a href="#top" class="brand" aria-label="Home">
       <span class="brand-mark">P</span>
@@ -78,9 +80,6 @@
         Pranav Pankhawala
         <small>AI &amp; Cybersecurity Engineer</small>
         <span class="brand-meta">
-          <span class="brand-meta-row">
-            <span class="brand-dot"></span>Available for select work
-          </span>
           <span class="brand-meta-row">
             <span class="brand-meta-key">Role</span>AI / Cyber Security
           </span>
@@ -91,23 +90,28 @@
       </span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#projects">Projects</a>
-      <a href="#publications">Publications</a>
-      <a href="#blog">Blog</a>
-      <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#interests">Interests</a>
-      <a href="#recommendations">Recommendations</a>
-      <a href="#contact">Contact</a>
+      <div class="nav-links-primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-more">
+        <button class="nav-more-btn" id="navMoreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMorePanel">
+          More
+          <svg class="i" viewBox="0 0 24 24" width="12" height="12"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-more-panel" id="navMorePanel" role="menu">
+          <a href="#recommendations" role="menuitem">Recommendations</a>
+          <a href="#capabilities" role="menuitem">Capabilities</a>
+          <a href="#publications" role="menuitem">Publications</a>
+          <a href="#skills" role="menuitem">Skills</a>
+          <a href="#certifications" role="menuitem">Certifications</a>
+          <a href="#interests" role="menuitem">Interests</a>
+        </div>
+      </div>
     </div>
     <div class="nav-actions">
-      <button class="icon-btn cmdk-trigger" id="cmdkBtn" aria-label="Open command palette" title="Search (⌘K)">
-        <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <kbd class="cmdk-shortcut">⌘K</kbd>
-      </button>
       <div class="pal-wrap">
         <button class="icon-btn" id="palBtn" aria-label="Change palette" title="Themes">
           <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/><circle cx="15" cy="15" r="1"/></svg>
@@ -115,16 +119,11 @@
         <div class="pal-pop" id="palPop" role="menu">
           <div class="pal-head">
             <span class="t">Theme</span>
-            <span class="k">7 palettes</span>
+            <span class="k">3 palettes</span>
           </div>
           <div class="pal-grid">
             <button class="pal-opt active" data-pal="forest" style="--sw-bg:oklch(0.975 0.012 140);--sw-accent:oklch(0.54 0.13 150)"><span class="pal-swatch"></span>Forest</button>
             <button class="pal-opt" data-pal="slate" style="--sw-bg:oklch(0.975 0.005 240);--sw-accent:oklch(0.50 0.13 250)"><span class="pal-swatch"></span>Slate</button>
-            <button class="pal-opt" data-pal="ember" style="--sw-bg:oklch(0.972 0.012 85);--sw-accent:oklch(0.62 0.15 55)"><span class="pal-swatch"></span>Ember</button>
-            <button class="pal-opt" data-pal="plum" style="--sw-bg:oklch(0.974 0.008 320);--sw-accent:oklch(0.50 0.16 320)"><span class="pal-swatch"></span>Plum</button>
-            <button class="pal-opt" data-pal="crimson" style="--sw-bg:oklch(0.972 0.010 30);--sw-accent:oklch(0.50 0.16 25)"><span class="pal-swatch"></span>Crimson</button>
-            <button class="pal-opt" data-pal="ocean" style="--sw-bg:oklch(0.974 0.010 210);--sw-accent:oklch(0.55 0.13 205)"><span class="pal-swatch"></span>Ocean</button>
-            <button class="pal-opt" data-pal="sand" style="--sw-bg:oklch(0.965 0.012 75);--sw-accent:oklch(0.55 0.10 70)"><span class="pal-swatch"></span>Sand</button>
             <button class="pal-opt" data-pal="mono" style="--sw-bg:oklch(0.98 0 0);--sw-accent:oklch(0.16 0 0)"><span class="pal-swatch"></span>Mono</button>
           </div>
         </div>
@@ -132,7 +131,7 @@
       <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
         <svg class="i" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <a href="resume.pdf" download type="application/pdf" class="btn btn-ghost nav-cta" style="margin-left:4px">
+      <a href="PranavPankhawala-Resume.pdf" download type="application/pdf" class="btn btn-ghost nav-cta" style="margin-left:4px">
         <svg class="i" viewBox="0 0 24 24" width="14" height="14"><path d="M12 2v13"/><path d="m7 12 5 5 5-5"/><path d="M5 20h14"/></svg>
         Resume
       </a>
@@ -140,7 +139,7 @@
         Get in touch
         <svg class="i arrow" viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
       </a>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
         <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -158,26 +157,19 @@
           <em>real-time</em> intelligent<br/>
           systems.
         </h1>
-        <div class="hero-role" id="heroRole">AI Automation &amp; Cybersecurity Engineer</div>
+        <div class="hero-role" id="heroRole">Machine Learning Engineer</div>
         <p class="lede">
-          AI&nbsp;Automation &amp; Cybersecurity Engineer building computer-vision systems
+          Building computer-vision systems
           for industrial automation, smart manufacturing, and autonomous driving —
           CNNs and YOLO on the edge, secure-by-design from network up.
         </p>
-        <div class="hero-now">
-          <span class="dot" style="flex-shrink:0;width:6px;height:6px"></span>
-          <span>Now building: edge CV pipeline for Jetson AGX Xavier</span>
-        </div>
 
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">
             See selected work
             <svg class="i arrow" viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
           </a>
-          <a href="#contact" class="btn btn-ghost">
-            Start a project
-          </a>
-          <a href="resume.pdf" download type="application/pdf" class="btn btn-ghost">
+          <a href="PranavPankhawala-Resume.pdf" download type="application/pdf" class="btn btn-ghost">
             <svg class="i" viewBox="0 0 24 24" width="14" height="14"><path d="M12 2v13"/><path d="m7 12 5 5 5-5"/><path d="M5 20h14"/></svg>
             Download Resume
           </a>
@@ -202,7 +194,7 @@
           <div class="ticker-cell"><div class="k">Stack</div><div class="v">PyTorch · YOLO</div></div>
           <div class="ticker-cell"><div class="k">Edge</div><div class="v">Jetson · Pi</div></div>
           <div class="ticker-cell"><div class="k">Papers</div><div class="v"><span class="count" data-target="2">0</span><small>published</small></div></div>
-          <div class="ticker-cell"><div class="k">Currently</div><div class="v">C4i4 Lab</div></div>
+          <div class="ticker-cell"><div class="k">Currently</div><div class="v">Optimum Data Analytics</div></div>
           <div class="ticker-cell"><div class="k">GitHub</div><div class="v"><span id="ghCount">—</span><small>repos</small></div></div>
           <div class="ticker-cell"><div class="k">Stars</div><div class="v"><span id="ghStars">—</span><small>total</small></div></div>
         </div>
@@ -216,7 +208,7 @@
         <h2>An <em>engineer</em> at the intersection of AI, vision &amp; security.</h2>
       </div>
       <div class="about-grid reveal">
-        <aside class="about-side">
+        <aside class="about-side" aria-label="Profile summary">
           <div class="about-avatar">PP</div>
           <div>// bio</div>
           <div class="contrib-wrap" id="contribWrap"><div class="gh-skeleton"><div class="gh-skeleton-title skeleton"></div><div class="gh-skeleton-pills"><div class="gh-skeleton-pill skeleton" style="width:64px"></div><div class="gh-skeleton-pill skeleton" style="width:72px"></div><div class="gh-skeleton-pill skeleton" style="width:56px"></div></div></div></div>
@@ -236,10 +228,9 @@
         </div>
         <div class="facts">
           <div class="fact"><div class="k">Location</div><div class="v">Pune, India</div></div>
-          <div class="fact"><div class="k">Open to</div><div class="v">AI / Vision / Cybersecurity roles</div></div>
           <div class="fact"><div class="k">Languages</div><div class="v">English, Hindi, Marathi, Gujarati</div></div>
           <div class="fact"><div class="k">Education</div><div class="v">M.Tech · MIT WPU · 9.14 / 10</div></div>
-          <div class="fact"><div class="k">Currently</div><div class="v">C4i4 Lab — AI Automation Engineer</div></div>
+          <div class="fact"><div class="k">Currently</div><div class="v">Optimum Data Analytics — Machine Learning Engineer</div></div>
           <div class="fact"><div class="k">Email</div><div class="v"><a href="mailto:pranav.pankhawala@gmail.com">pranav.pankhawala@gmail.com</a></div></div>
         </div>
       </div>
@@ -254,7 +245,25 @@
 
       <div class="work-list" data-stagger>
         <article class="role">
-          <div class="when">Jul 2025 — Present<br/><span class="now"><span class="now-dot"></span>Current</span></div>
+          <div class="when">Oct 2026 — Present<br/><span class="now"><span class="now-dot"></span>Current</span></div>
+          <div class="what">
+            <h3>Machine Learning Engineer</h3>
+            <div class="at">Optimum Data Analytics</div>
+            <div class="tagrow">
+              <span class="tag accent">Computer Vision</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">YOLO</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Jetson</span>
+              <span class="tag">Raspberry Pi</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+          <div class="where">Optimum Data Analytics<br/>Pune, IN</div>
+        </article>
+
+        <article class="role">
+          <div class="when">Jul 2025 — Sep 2026<br/></div>
           <div class="what">
             <h3>AI Automation Engineer</h3>
             <div class="at">Centre for Industry 4.0 (C4i4) Lab</div>
@@ -292,7 +301,7 @@
             </ul>
             <div class="tagrow">
               <span class="tag">Django</span>
-              <span class="tag">Python</span>
+              <span class="tag accent">Python</span>
               <span class="tag">REST APIs</span>
               <span class="tag">JavaScript</span>
               <span class="tag">HTML / CSS</span>
@@ -339,7 +348,7 @@
               <span class="tag">C# .NET</span>
               <span class="tag">UWP</span>
               <span class="tag">Windows 10 IoT Core</span>
-              <span class="tag">Raspberry Pi</span>
+              <span class="tag accent">Raspberry Pi</span>
             </div>
           </div>
           <div class="where">Twintech<br/>Pune, IN</div>
@@ -397,35 +406,32 @@
       </div>
     </section>
 
-    <!-- IMPACT NUMBERS -->
-    <div class="impact-strip reveal">
-      <div class="impact-grid">
-        <div class="impact-cell">
-          <div class="impact-num"><span class="icount" data-target="3">0</span><span class="impact-suffix">+</span></div>
-          <div class="impact-label">Years professional<br/>experience</div>
-        </div>
-        <div class="impact-cell">
-          <div class="impact-num"><span class="icount" data-target="2">0</span></div>
-          <div class="impact-label">Peer-reviewed<br/>publications</div>
-        </div>
-        <div class="impact-cell">
-          <div class="impact-num"><span class="icount" data-target="5">0</span><span class="impact-suffix">+</span></div>
-          <div class="impact-label">Edge device<br/>types deployed</div>
-        </div>
-        <div class="impact-cell">
-          <div class="impact-num">&lt;<span class="icount" data-target="50">0</span><span class="impact-suffix">ms</span></div>
-          <div class="impact-label">Inference latency<br/>on Jetson edge</div>
-        </div>
-        <div class="impact-cell">
-          <div class="impact-num"><span class="icount" data-target="12">0</span><span class="impact-suffix">+</span></div>
-          <div class="impact-label">Industry<br/>certifications</div>
-        </div>
-        <div class="impact-cell">
-          <div class="impact-num">9<span class="impact-suffix" style="font-size:0.6em">.14</span></div>
-          <div class="impact-label">M.Tech CGPA<br/>out of 10</div>
+    <!-- RECOMMENDATIONS -->
+    <section class="block" id="recommendations">
+      <div class="section-head">
+        <div class="eyebrow"><span class="mono">02·c</span> Recommendations</div>
+        <h2>What <em>colleagues</em> say about working together.</h2>
+      </div>
+      <div class="reco-list reveal">
+        <div class="reco-card">
+          <div class="reco-card-header">
+            <div class="reco-avatar">DM</div>
+            <div class="reco-meta">
+              <div class="reco-name">Dhananjay Magdum</div>
+              <div class="reco-title">Solution Architect | AI &amp; Computer Vision Specialist | Industry 4.0 | Ph.D. Scholar</div>
+              <div class="reco-date">September 19, 2025 · Dhananjay managed Pranav directly</div>
+            </div>
+          </div>
+          <blockquote class="reco-body">
+            I had the privilege of working with Pranav Pankhawala at C4i4 Lab for two years. During this time, Pranav consistently demonstrated outstanding technical expertise as a Software Developer with a focus on computer vision applications. His strong proficiency in backend development (Python) and his ability to deliver reliable, scalable solutions made him a vital contributor to our team's success.
+            <br/><br/>
+            Beyond his technical strengths, Pranav is a highly collaborative professional who fosters a positive team environment. A particularly notable example was; a Computer Vision project we developed for a client, where Pranav's backend work was central to the project's successful delivery. His dedication, adaptability, and problem-solving skills set him apart.
+            <br/><br/>
+            I strongly recommend Pranav for any future opportunities. He is a talented and driven professional who will continue to excel and bring significant value to any team or organization.
+          </blockquote>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- CAPABILITIES -->
     <section class="block" id="capabilities">
@@ -492,26 +498,9 @@
         <h2>Three projects across the <em>career arc</em> — BE, M.Tech, and self-driven.</h2>
       </div>
 
-      <div class="proj-toolbar reveal">
-        <div class="filters" role="tablist" aria-label="Filter projects">
-          <button role="tab" aria-selected="true" data-filter="all" class="active">All <span class="mono" style="opacity:.5">03</span></button>
-          <button role="tab" aria-selected="false" data-filter="ai">AI / Vision</button>
-          <button role="tab" aria-selected="false" data-filter="security">Security</button>
-          <button role="tab" aria-selected="false" data-filter="edge">Edge</button>
-        </div>
-        <div class="viewtoggle" aria-label="View toggle">
-          <button id="viewGrid" class="active" aria-label="Grid view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          </button>
-          <button id="viewList" aria-label="List view">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
-      </div>
+      <div class="projects">
 
-      <div class="projects" id="projectsGrid">
-
-        <article class="proj" data-cat="ai edge" data-project-id="surveillance">
+        <article class="proj" data-project-id="surveillance">
           <div class="proj-flipper">
             <div class="proj-front">
               <div class="proj-art">
@@ -530,11 +519,9 @@
                   <li>Real-time YOLO inference on Jetson AGX Xavier</li>
                   <li>Sub-50ms edge detection, no cloud dependency</li>
                 </ul>
-                <div class="proj-links"></div>
                 <div class="proj-meta">
                   <span>Self · Ongoing</span>
                   <div class="links">
-                    <button class="demo-trigger" data-title="AI-based Surveillance System" aria-label="Demo">▶ Demo</button>
                     <a href="https://github.com/pranavpankhawala" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 7.77 5.07 5.07 0 0 0 19.91 4S18.73 3.65 16 5.48a13.38 13.38 0 0 0-7 0C6.27 3.65 5.09 4 5.09 4A5.07 5.07 0 0 0 5 7.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 21.13V25"/></svg></a>
                   </div>
                 </div>
@@ -545,7 +532,7 @@
           </div>
         </article>
 
-        <article class="proj" data-cat="ai security" data-project-id="network-security">
+        <article class="proj" data-project-id="network-security">
           <div class="proj-flipper">
             <div class="proj-front">
               <div class="proj-art">
@@ -565,11 +552,9 @@
                   <li>ML-based IDS for IoT network packet classification</li>
                   <li>Peer-reviewed &amp; published, DOI 10.14704/nq.2022.20.9</li>
                 </ul>
-                <div class="proj-links"></div>
                 <div class="proj-meta">
                   <span>M.Tech · 2022</span>
                   <div class="links">
-                    <button class="demo-trigger" data-title="AI / ML Network Security Model" aria-label="Demo">▶ Demo</button>
                     <a href="https://doi.org/10.14704/nq.2022.20.9.NQ440121" target="_blank" rel="noopener noreferrer" aria-label="Paper"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></a>
                   </div>
                 </div>
@@ -580,7 +565,7 @@
           </div>
         </article>
 
-        <article class="proj" data-cat="edge security" data-project-id="night-vision">
+        <article class="proj" data-project-id="night-vision">
           <div class="proj-flipper">
             <div class="proj-front">
               <div class="proj-art">
@@ -598,11 +583,9 @@
                   <li>OpenCV night-vision pipeline on Raspberry Pi</li>
                   <li>Autonomous perimeter patrol — B.E. capstone project</li>
                 </ul>
-                <div class="proj-links"></div>
                 <div class="proj-meta">
                   <span>B.E. · 2020</span>
                   <div class="links">
-                    <button class="demo-trigger" data-title="Night Vision &amp; Perimeter Security" aria-label="Demo">▶ Demo</button>
                     <a href="https://github.com/pranavpankhawala" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 7.77 5.07 5.07 0 0 0 19.91 4S18.73 3.65 16 5.48a13.38 13.38 0 0 0-7 0C6.27 3.65 5.09 4 5.09 4A5.07 5.07 0 0 0 5 7.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 21.13V25"/></svg></a>
                   </div>
                 </div>
@@ -613,9 +596,6 @@
           </div>
         </article>
 
-      </div>
-      <div class="proj-empty" id="projEmpty" hidden>
-        <span>No projects match this filter.</span>
       </div>
     </section>
 
@@ -663,102 +643,13 @@
       </div>
     </section>
 
-    <!-- BLOG -->
-    <section class="block" id="blog">
-      <div class="section-head">
-        <div class="eyebrow"><span class="mono">05·b</span> Blog</div>
-        <h2>Technical writing on <em>AI, edge systems</em> &amp; security.</h2>
-      </div>
-      <div class="blog-grid" data-stagger>
-        <article class="blog-card">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">May 2026</span>
-            <span class="blog-card-read">5 min read</span>
-          </div>
-          <h3 class="blog-card-title">Real-time Object Detection on Edge Devices</h3>
-          <p class="blog-card-excerpt">How to deploy YOLO models on NVIDIA Jetson for sub-50ms inference without cloud dependency — practical tips from production deployments.</p>
-          <div class="tagrow">
-            <span class="tag">YOLO</span>
-            <span class="tag">Edge AI</span>
-            <span class="tag">Jetson</span>
-          </div>
-          <button class="blog-card-link" data-coming-soon aria-label="Coming soon">Read more →</button>
-        </article>
-        <article class="blog-card">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">Apr 2026</span>
-            <span class="blog-card-read">8 min read</span>
-          </div>
-          <h3 class="blog-card-title">VAPT Methodology: A Practical Guide</h3>
-          <p class="blog-card-excerpt">A structured walkthrough of Vulnerability Assessment and Penetration Testing — from reconnaissance through exploitation to remediation reporting.</p>
-          <div class="tagrow">
-            <span class="tag accent">VAPT</span>
-            <span class="tag">Security</span>
-            <span class="tag">OWASP</span>
-          </div>
-          <button class="blog-card-link" data-coming-soon aria-label="Coming soon">Read more →</button>
-        </article>
-        <article class="blog-card">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">Mar 2026</span>
-            <span class="blog-card-read">6 min read</span>
-          </div>
-          <h3 class="blog-card-title">Deploying ML Models on Jetson Nano</h3>
-          <p class="blog-card-excerpt">Step-by-step guide to model quantization, TensorRT optimization, and edge deployment for computer vision models on NVIDIA Jetson Nano.</p>
-          <div class="tagrow">
-            <span class="tag">PyTorch</span>
-            <span class="tag">TensorRT</span>
-            <span class="tag">Jetson Nano</span>
-          </div>
-          <button class="blog-card-link" data-coming-soon aria-label="Coming soon">Read more →</button>
-        </article>
-      </div>
-    </section>
-
     <!-- SKILLS -->
     <section class="block" id="skills">
       <div class="section-head">
         <div class="eyebrow"><span class="mono">06</span> Skills</div>
         <h2>Hands-on expertise across <em>AI, security</em> &amp; systems.</h2>
       </div>
-      <div class="radar-strip reveal">
-        <div class="radar-info">
-          <div class="radar-info-title">Skill Radar</div>
-          <div class="radar-info-sub">Self-assessed proficiency across six engineering dimensions. Hover for detail.</div>
-          <div class="radar-legend">
-            <div class="radar-legend-item">
-              <span class="rl-dot" style="background:var(--accent)"></span>
-              Current proficiency
-            </div>
-          </div>
-        </div>
-        <div class="radar-svg-wrap">
-          <svg class="radar-svg" viewBox="-60 -30 320 290" xmlns="http://www.w3.org/2000/svg" aria-label="Skill proficiency radar chart">
-            <!-- Grid hexagons -->
-            <polygon class="radar-grid" points="100,20 169,60 169,140 100,180 31,140 31,60"/>
-            <polygon class="radar-grid" points="100,36 155,68 155,132 100,164 45,132 45,68"/>
-            <polygon class="radar-grid" points="100,52 142,76 142,124 100,148 58,124 58,76"/>
-            <polygon class="radar-grid" points="100,68 128,84 128,116 100,132 72,116 72,84"/>
-            <polygon class="radar-grid" points="100,84 114,92 114,108 100,116 86,108 86,92"/>
-            <!-- Axis lines -->
-            <line class="radar-axis" x1="100" y1="100" x2="100" y2="20"/>
-            <line class="radar-axis" x1="100" y1="100" x2="169" y2="60"/>
-            <line class="radar-axis" x1="100" y1="100" x2="169" y2="140"/>
-            <line class="radar-axis" x1="100" y1="100" x2="100" y2="180"/>
-            <line class="radar-axis" x1="100" y1="100" x2="31" y2="140"/>
-            <line class="radar-axis" x1="100" y1="100" x2="31" y2="60"/>
-            <!-- Data polygon -->
-            <polygon class="radar-area" points="100,20 155,68 155,132 100,148 58,124 45,68"/>
-            <!-- Labels -->
-            <text class="radar-label" x="100" y="4" text-anchor="middle">Computer Vision</text>
-            <text class="radar-label" x="183" y="52" text-anchor="start">ML / Deep Learning</text>
-            <text class="radar-label" x="183" y="148" text-anchor="start">Edge AI</text>
-            <text class="radar-label" x="100" y="196" text-anchor="middle">Networking</text>
-            <text class="radar-label" x="17" y="148" text-anchor="end">Systems</text>
-            <text class="radar-label" x="17" y="52" text-anchor="end">Cybersecurity</text>
-          </svg>
-        </div>
-      </div>
+      <p class="skills-note">Dots show self-assessed level, 1–5.</p>
       <div class="skills-grid" data-stagger>
         <div class="skill-cat">
           <div class="skill-cat-name">Cybersecurity &amp; Hacking</div>
@@ -834,111 +725,9 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section class="block" id="certifications">
-      <div class="section-head">
-        <div class="eyebrow"><span class="mono">07</span> Certifications</div>
-        <h2>Continuously learning across <em>AI, vision</em> &amp; security.</h2>
-      </div>
-      <div class="cert-grid" data-stagger>
-        <a class="cert-card" href="https://www.linkedin.com/learning/certificates/c35e0034c3335fec229fee6cd5d74698213644a3c80d16678e2daeb2c231ac18" target="_blank" rel="noopener noreferrer" data-tooltip="AI threat detection, adversarial ML, and applying machine learning to SOC workflows and security operations">
-          <div class="cert-card-platform">LinkedIn Learning</div>
-          <div class="cert-card-name">AI for Cyber Security</div>
-          <div class="cert-card-date">May 2026</div>
-          <span class="cert-card-ext">↗</span>
-        </a>
-        <a class="cert-card" href="https://courses.opencv.org/certificates/42ea9dc6495443a9853c0ac83348e112" target="_blank" rel="noopener noreferrer" data-tooltip="Hands-on OpenCV: image processing, contour analysis, camera calibration, and real-time video pipeline fundamentals">
-          <div class="cert-card-platform">OpenCV University</div>
-          <div class="cert-card-name">OpenCV Bootcamp</div>
-          <div class="cert-card-date">Feb 2026</div>
-          <span class="cert-card-ext">↗</span>
-        </a>
-        <a class="cert-card" href="https://courses.opencv.org/certificates/898f94d4abf0485790f0d23c31106607" target="_blank" rel="noopener noreferrer" data-tooltip="Vision-language model architectures (CLIP, LLaVA, Flamingo) for image captioning, VQA, and multimodal understanding">
-          <div class="cert-card-platform">OpenCV University</div>
-          <div class="cert-card-name">Vision Language Models (VLM) Bootcamp</div>
-          <div class="cert-card-date">Feb 2026</div>
-          <span class="cert-card-ext">↗</span>
-        </a>
-        <div class="cert-card" data-tooltip="AI-assisted Python coding: prompt engineering, GitHub Copilot integration, and automating data workflows">
-          <div class="cert-card-platform">AI for Techies</div>
-          <div class="cert-card-name">Python using AI</div>
-          <div class="cert-card-date">Aug 2025</div>
-        </div>
-        <a class="cert-card" href="https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/lex_auth_01263916424608972842_shared/1-a44c392e-f3b3-4482-b479-7126847945e5.pdf" target="_blank" rel="noopener noreferrer" data-tooltip="CIA triad, risk management, encryption standards, access control, and compliance frameworks for enterprise security">
-          <div class="cert-card-platform">Infosys</div>
-          <div class="cert-card-name">Fundamentals of Information Security</div>
-          <div class="cert-card-date">Mar 2023</div>
-          <span class="cert-card-ext">↗</span>
-        </a>
-        <a class="cert-card" href="https://www.udemy.com/certificate/UC-1bebb3ff-d982-4d30-9880-4fc202367b16/" target="_blank" rel="noopener noreferrer" data-tooltip="Python scripting for offensive security: network scanning, exploitation, scripting attack tools, and CTF challenges">
-          <div class="cert-card-platform">Udemy</div>
-          <div class="cert-card-name">Learn Python and Ethical Hacking from Scratch</div>
-          <div class="cert-card-date">Feb 2023</div>
-          <span class="cert-card-ext">↗</span>
-        </a>
-        <div class="cert-card">
-          <div class="cert-card-platform">Solo Learn</div>
-          <div class="cert-card-name">C Tutorial Course</div>
-          <div class="cert-card-date">Jun 2019</div>
-        </div>
-        <div class="cert-card">
-          <div class="cert-card-platform">Udemy</div>
-          <div class="cert-card-name">Introduction to Programming Using Python</div>
-          <div class="cert-card-date">Jan 2019</div>
-        </div>
-        <div class="cert-card">
-          <div class="cert-card-platform">Udemy</div>
-          <div class="cert-card-name">Shell Scripting</div>
-          <div class="cert-card-date">Dec 2018</div>
-        </div>
-        <div class="cert-card">
-          <div class="cert-card-platform">Solo Learn</div>
-          <div class="cert-card-name">SQL Fundamentals</div>
-          <div class="cert-card-date">Oct 2018</div>
-        </div>
-        <div class="cert-card">
-          <div class="cert-card-platform">Solo Learn</div>
-          <div class="cert-card-name">Introduction to Programming Using Java</div>
-          <div class="cert-card-date">Aug 2018</div>
-        </div>
-        <div class="cert-card">
-          <div class="cert-card-platform">SEED Infotech Ltd</div>
-          <div class="cert-card-name">C Programming</div>
-          <div class="cert-card-date">Aug 2014</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERESTS -->
-    <section class="block" id="interests">
-      <div class="section-head">
-        <div class="eyebrow"><span class="mono">08</span> Interests</div>
-        <h2>Beyond the terminal — <em>passions</em> that fuel the work.</h2>
-      </div>
-      <div class="hobbies-grid" data-stagger>
-        <div class="hobby-card">
-          <h3>Motorcycle Riding</h3>
-          <p class="hobby-desc">Long highway rides through the Sahyadris — clears the head better than any debugger.</p>
-        </div>
-        <div class="hobby-card">
-          <h3>Gym &amp; Fitness</h3>
-          <p class="hobby-desc">Discipline in reps carries over to discipline in code — consistency compounds.</p>
-        </div>
-        <div class="hobby-card">
-          <h3>Music</h3>
-          <p class="hobby-desc">From classic rock to lo-fi — the right playlist makes a 3 AM debugging session survivable.</p>
-        </div>
-        <div class="hobby-card">
-          <h3>Bug Bounty &amp; Ethical Hacking</h3>
-          <p class="hobby-desc">Responsible disclosure — finding cracks in systems so others don't have to be the victim.</p>
-        </div>
-      </div>
-
       <div style="margin-top: 72px;">
         <div class="section-head" style="margin-bottom: 32px;">
-          <div class="eyebrow"><span class="mono">08·b</span> Security Wins</div>
+          <div class="eyebrow"><span class="mono">06·b</span> Security Wins</div>
           <h2>Hands-on <em>security</em> practice &amp; achievements.</h2>
         </div>
         <div class="security-wins" data-stagger>
@@ -973,29 +762,110 @@
       </div>
     </section>
 
-    <!-- RECOMMENDATIONS -->
-    <section class="block" id="recommendations">
+    <!-- CERTIFICATIONS -->
+    <section class="block" id="certifications">
       <div class="section-head">
-        <div class="eyebrow"><span class="mono">09</span> Recommendations</div>
-        <h2>What <em>colleagues</em> say about working together.</h2>
+        <div class="eyebrow"><span class="mono">07</span> Certifications</div>
+        <h2>Continuously learning across <em>AI, vision</em> &amp; security.</h2>
       </div>
-      <div class="reco-list reveal">
-        <div class="reco-card">
-          <div class="reco-card-header">
-            <div class="reco-avatar">DM</div>
-            <div class="reco-meta">
-              <div class="reco-name">Dhananjay Magdum</div>
-              <div class="reco-title">Solution Architect | AI &amp; Computer Vision Specialist | Industry 4.0 | Ph.D. Scholar</div>
-              <div class="reco-date">September 19, 2025 · Dhananjay managed Pranav directly</div>
-            </div>
-          </div>
-          <blockquote class="reco-body">
-            I had the privilege of working with Pranav Pankhawala at C4i4 Lab for two years. During this time, Pranav consistently demonstrated outstanding technical expertise as a Software Developer with a focus on computer vision applications. His strong proficiency in backend development (Python) and his ability to deliver reliable, scalable solutions made him a vital contributor to our team's success.
-            <br/><br/>
-            Beyond his technical strengths, Pranav is a highly collaborative professional who fosters a positive team environment. A particularly notable example was; a Computer Vision project we developed for a client, where Pranav's backend work was central to the project's successful delivery. His dedication, adaptability, and problem-solving skills set him apart.
-            <br/><br/>
-            I strongly recommend Pranav for any future opportunities. He is a talented and driven professional who will continue to excel and bring significant value to any team or organization.
-          </blockquote>
+      <div class="cert-grid" data-stagger>
+        <a class="cert-card" href="https://www.linkedin.com/learning/certificates/c35e0034c3335fec229fee6cd5d74698213644a3c80d16678e2daeb2c231ac18" target="_blank" rel="noopener noreferrer" data-tooltip="AI threat detection, adversarial ML, and applying machine learning to SOC workflows and security operations">
+          <div class="cert-card-platform">LinkedIn Learning</div>
+          <div class="cert-card-name">AI for Cyber Security</div>
+          <div class="cert-card-date">May 2026</div>
+          <span class="cert-card-ext">↗</span>
+        </a>
+        <a class="cert-card" href="https://courses.opencv.org/certificates/42ea9dc6495443a9853c0ac83348e112" target="_blank" rel="noopener noreferrer" data-tooltip="Hands-on OpenCV: image processing, contour analysis, camera calibration, and real-time video pipeline fundamentals">
+          <div class="cert-card-platform">OpenCV University</div>
+          <div class="cert-card-name">OpenCV Bootcamp</div>
+          <div class="cert-card-date">Feb 2026</div>
+          <span class="cert-card-ext">↗</span>
+        </a>
+        <a class="cert-card" href="https://courses.opencv.org/certificates/898f94d4abf0485790f0d23c31106607" target="_blank" rel="noopener noreferrer" data-tooltip="Vision-language model architectures (CLIP, LLaVA, Flamingo) for image captioning, VQA, and multimodal understanding">
+          <div class="cert-card-platform">OpenCV University</div>
+          <div class="cert-card-name">Vision Language Models (VLM) Bootcamp</div>
+          <div class="cert-card-date">Feb 2026</div>
+          <span class="cert-card-ext">↗</span>
+        </a>
+        <div class="cert-card" data-tooltip="AI-assisted Python coding: prompt engineering, GitHub Copilot integration, and automating data workflows">
+          <div class="cert-card-platform">AI for Techies</div>
+          <div class="cert-card-name">Python using AI</div>
+          <div class="cert-card-date">Aug 2025</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+        <a class="cert-card" href="https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/lex_auth_01263916424608972842_shared/1-a44c392e-f3b3-4482-b479-7126847945e5.pdf" target="_blank" rel="noopener noreferrer" data-tooltip="CIA triad, risk management, encryption standards, access control, and compliance frameworks for enterprise security">
+          <div class="cert-card-platform">Infosys</div>
+          <div class="cert-card-name">Fundamentals of Information Security</div>
+          <div class="cert-card-date">Mar 2023</div>
+          <span class="cert-card-ext">↗</span>
+        </a>
+        <a class="cert-card" href="https://www.udemy.com/certificate/UC-1bebb3ff-d982-4d30-9880-4fc202367b16/" target="_blank" rel="noopener noreferrer" data-tooltip="Python scripting for offensive security: network scanning, exploitation, scripting attack tools, and CTF challenges">
+          <div class="cert-card-platform">Udemy</div>
+          <div class="cert-card-name">Learn Python and Ethical Hacking from Scratch</div>
+          <div class="cert-card-date">Feb 2023</div>
+          <span class="cert-card-ext">↗</span>
+        </a>
+        <div class="cert-card">
+          <div class="cert-card-platform">Solo Learn</div>
+          <div class="cert-card-name">C Tutorial Course</div>
+          <div class="cert-card-date">Jun 2019</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-platform">Udemy</div>
+          <div class="cert-card-name">Introduction to Programming Using Python</div>
+          <div class="cert-card-date">Jan 2019</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-platform">Udemy</div>
+          <div class="cert-card-name">Shell Scripting</div>
+          <div class="cert-card-date">Dec 2018</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-platform">Solo Learn</div>
+          <div class="cert-card-name">SQL Fundamentals</div>
+          <div class="cert-card-date">Oct 2018</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-platform">Solo Learn</div>
+          <div class="cert-card-name">Introduction to Programming Using Java</div>
+          <div class="cert-card-date">Aug 2018</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-platform">SEED Infotech Ltd</div>
+          <div class="cert-card-name">C Programming</div>
+          <div class="cert-card-date">Aug 2014</div>
+          <div class="cert-card-nolink">No public link</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="block" id="interests">
+      <div class="section-head">
+        <div class="eyebrow"><span class="mono">08</span> Interests</div>
+        <h2>Beyond the terminal — <em>passions</em> that fuel the work.</h2>
+      </div>
+      <div class="hobbies-grid" data-stagger>
+        <div class="hobby-card">
+          <h3>Motorcycle Riding</h3>
+          <p class="hobby-desc">Long highway rides through the Sahyadris — clears the head better than any debugger.</p>
+        </div>
+        <div class="hobby-card">
+          <h3>Gym &amp; Fitness</h3>
+          <p class="hobby-desc">Discipline in reps carries over to discipline in code — consistency compounds.</p>
+        </div>
+        <div class="hobby-card">
+          <h3>Music</h3>
+          <p class="hobby-desc">From classic rock to lo-fi — the right playlist makes a 3 AM debugging session survivable.</p>
+        </div>
+        <div class="hobby-card">
+          <h3>Bug Bounty &amp; Ethical Hacking</h3>
+          <p class="hobby-desc">Responsible disclosure — finding cracks in systems so others don't have to be the victim.</p>
         </div>
       </div>
     </section>
@@ -1003,7 +873,7 @@
     <!-- CONTACT -->
     <section class="block" id="contact">
       <div class="section-head">
-        <div class="eyebrow"><span class="mono">10</span> Contact</div>
+        <div class="eyebrow"><span class="mono">09</span> Contact</div>
         <h2>Have a problem worth <em>solving?</em></h2>
       </div>
 
@@ -1029,14 +899,14 @@
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
           <h3>Hiring for both</h3>
-          <p>Industrial AI systems secured from the network up — my core daily focus at C4i4 Lab. Let's talk.</p>
+          <p>Industrial AI systems secured from the network up — my core daily focus. Let's talk.</p>
           <a href="mailto:pranav.pankhawala@gmail.com" class="fit-link">Get in touch ↗</a>
         </div>
       </div>
       <div class="contact-grid">
-        <aside class="hero-side reveal" style="padding-top:0">
+        <aside class="hero-side reveal" aria-label="Contact details" style="padding-top:0">
           <div class="status"><span class="dot"></span> Open to AI / Vision / Security roles</div>
-          <a href="mailto:pranav.pankhawala@gmail.com?subject=Meeting+Request" class="book-call">Book a call ↗</a>
+          <a href="mailto:pranav.pankhawala@gmail.com" class="book-call">Email me ↗</a>
           <div class="mono" style="font-size:11px;color:var(--ink-3);line-height:1.7">
             Best for:<br/>
             // industrial AI &amp; computer vision<br/>
@@ -1048,7 +918,7 @@
         <div class="contact-card reveal">
           <h2>Let's build <em>secure, intelligent</em> systems.</h2>
           <p>
-            Currently AI Automation Engineer at C4i4 Lab and open to roles in AI, computer vision,
+            Currently Machine Learning Engineer at Optimum Data Analytics, working across AI, computer vision
             and cybersecurity engineering — especially industrial automation, smart manufacturing
             and autonomous-driving applications.
           </p>
@@ -1110,13 +980,14 @@
 
 <!-- Command palette -->
 <div class="cmdk-backdrop" id="cmdk">
-  <div class="cmdk" role="dialog" aria-label="Command palette">
+  <div class="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="cmdk-input">
       <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="text" id="cmdkInput" placeholder="Jump to a section, project, or contact…" autocomplete="off"/>
       <kbd>esc</kbd>
     </div>
-    <div class="cmdk-list" id="cmdkList"></div>
+    <!-- [html-validate-disable-next prefer-native-element -- live search results, a native select cannot do this] -->
+    <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Results"></div>
   </div>
 </div>
 
@@ -1128,14 +999,13 @@
 <nav class="section-dots" id="sectionDots" aria-label="Page sections">
   <a href="#about" class="section-dot-item" data-section="about"><span class="section-dot-label">About</span><span class="section-dot-pip"></span></a>
   <a href="#work" class="section-dot-item" data-section="work"><span class="section-dot-label">Work</span><span class="section-dot-pip"></span></a>
+  <a href="#recommendations" class="section-dot-item" data-section="recommendations"><span class="section-dot-label">Recs</span><span class="section-dot-pip"></span></a>
   <a href="#capabilities" class="section-dot-item" data-section="capabilities"><span class="section-dot-label">Capabilities</span><span class="section-dot-pip"></span></a>
   <a href="#projects" class="section-dot-item" data-section="projects"><span class="section-dot-label">Projects</span><span class="section-dot-pip"></span></a>
   <a href="#publications" class="section-dot-item" data-section="publications"><span class="section-dot-label">Publications</span><span class="section-dot-pip"></span></a>
-  <a href="#blog" class="section-dot-item" data-section="blog"><span class="section-dot-label">Blog</span><span class="section-dot-pip"></span></a>
   <a href="#skills" class="section-dot-item" data-section="skills"><span class="section-dot-label">Skills</span><span class="section-dot-pip"></span></a>
   <a href="#certifications" class="section-dot-item" data-section="certifications"><span class="section-dot-label">Certifications</span><span class="section-dot-pip"></span></a>
   <a href="#interests" class="section-dot-item" data-section="interests"><span class="section-dot-label">Interests</span><span class="section-dot-pip"></span></a>
-  <a href="#recommendations" class="section-dot-item" data-section="recommendations"><span class="section-dot-label">Recs</span><span class="section-dot-pip"></span></a>
   <a href="#contact" class="section-dot-item" data-section="contact"><span class="section-dot-label">Contact</span><span class="section-dot-pip"></span></a>
 </nav>
 
@@ -1153,16 +1023,15 @@
 
 <!-- Keyboard shortcuts help modal -->
 <div class="help-backdrop" id="helpModal">
-  <div class="help-modal" role="dialog" aria-label="Keyboard shortcuts">
+  <div class="help-modal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
     <div class="help-header">
       <span class="help-title">Keyboard Shortcuts</span>
       <kbd class="help-close-hint">esc</kbd>
     </div>
     <div class="help-list">
       <div class="help-section">Global</div>
-      <div class="help-item"><span>Open search</span><kbd class="help-item-key">s</kbd></div>
+      <div class="help-item"><span>Open search</span><kbd class="help-item-key">s · ⌘K</kbd></div>
       <div class="help-item"><span>Show shortcuts</span><kbd class="help-item-key">?</kbd></div>
-      <div class="help-item"><span>Open terminal</span><kbd class="help-item-key">` (backtick)</kbd></div>
       <div class="help-item"><span>Close / dismiss</span><kbd class="help-item-key">esc</kbd></div>
       <div class="help-section">In Search</div>
       <div class="help-item"><span>Navigate results</span><kbd class="help-item-key">↑ ↓</kbd></div>
@@ -1171,41 +1040,7 @@
   </div>
 </div>
 
-<!-- Terminal easter egg -->
-<div class="terminal-backdrop" id="terminalBackdrop">
-  <div class="terminal-win" role="dialog" aria-label="Terminal">
-    <div class="terminal-bar">
-      <div class="terminal-dots"><span></span><span></span><span></span></div>
-      <span class="terminal-title">pranav@portfolio ~ </span>
-      <button class="terminal-close" id="terminalClose" aria-label="Close terminal">×</button>
-    </div>
-    <div class="terminal-body" id="terminalBody"></div>
-    <div class="terminal-prompt-row">
-      <span class="terminal-prompt-ps">pranav@portfolio ~ %</span>
-      <input class="terminal-input" id="terminalInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type a command…">
-    </div>
-  </div>
-</div>
-
-<!-- Video Demo Modal -->
-<div class="demo-backdrop" id="demoBackdrop">
-  <div class="demo-modal" role="dialog" aria-label="Project Demo">
-    <div class="demo-modal-bar">
-      <span class="demo-modal-title" id="demoModalTitle">Project Demo</span>
-      <button class="icon-btn demo-modal-close" id="demoModalClose" aria-label="Close demo">
-        <svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="demo-modal-body">
-      <div class="demo-coming-soon">
-        <div class="demo-play-icon">▶</div>
-        <p class="demo-coming-text">Demo video coming soon</p>
-        <p class="demo-coming-sub">Check the project on GitHub for the latest updates.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="index.js"></script>
+<script src="theme.js?v=2"></script>
+<script src="index.js?v=4"></script>
 </body>
 </html>
