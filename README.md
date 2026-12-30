@@ -9,8 +9,8 @@ Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
 ```
 pranavpankhawala.github.io/
 ├── index.html            # Markup and page structure
-├── index.css             # All styles and design tokens (8 color palettes, dark mode)
-├── index.js              # Interactive behaviour (nav, filters, command palette, terminal, etc.)
+├── index.css             # All styles and design tokens (3 color palettes, dark mode)
+├── index.js              # Interactive behaviour (nav, project cards, command palette, etc.)
 ├── theme.js              # Shared theme/palette + cursor-spotlight logic (index.html & 404.html)
 ├── projects.json         # Project copy — single source, rendered into both card faces
 ├── gh-stats.json         # Cached GitHub stats snapshot, refreshed by a scheduled Action
@@ -29,11 +29,10 @@ pranavpankhawala.github.io/
 
 ## Features
 
-- **8 color palettes** — Forest (default), Slate, Ember, Plum, Crimson, Ocean, Sand, Mono
+- **3 color palettes** — Forest (default), Slate, Mono
 - **Dark / light mode** — respects `prefers-color-scheme`, persisted via `localStorage`
-- **Command palette** — `⌘K` / `Ctrl+K` for keyboard-driven navigation
-- **Project filter** — filter by AI / Vision or Security
-- **Grid / list view toggle** for the projects section
+- **Command palette** — `s`, `⌘K` or `Ctrl+K` for keyboard-driven navigation
+- **Flip cards** with highlights for each project
 - **Scroll-reveal animations** via `IntersectionObserver`
 - **Sticky nav** with mobile hamburger menu
 - **Copy email** button with toast feedback
@@ -57,7 +56,7 @@ pranavpankhawala.github.io/
 
 The site is hosted on GitHub Pages at `pranavpankhawala.github.io`.
 
-Any push to `main` deploys automatically.
+Any push to `claude/youthful-mayer-iZEsu` (the default branch) deploys automatically.
 
 ## Local development
 
