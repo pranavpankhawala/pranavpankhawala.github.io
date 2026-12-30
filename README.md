@@ -56,7 +56,7 @@ pranavpankhawala.github.io/
 
 The site is hosted on GitHub Pages at `pranavpankhawala.github.io`.
 
-Any push to `claude/youthful-mayer-iZEsu` (the default branch) deploys automatically.
+Any push to `main` (the default branch) deploys automatically.
 
 ## Local development
 
