@@ -65,7 +65,7 @@ function setPalette(p) {
   palOpts.forEach(o => o.classList.toggle('active', o.dataset.pal === (p || 'forest')));
   setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 300);
 }
-setPalette(localStorage.getItem('pp-palette') || 'forest');
+setPalette(document.documentElement.dataset.palette || 'forest'); // theme.js has already validated the saved value
 palBtn.addEventListener('click', e => {
   e.stopPropagation();
   palPop.classList.toggle('open');
@@ -140,7 +140,6 @@ document.addEventListener('click', e => {
 
 /* ----- Active nav highlight ----- */
 const navSections = document.querySelectorAll('section[id]');
-const navLinkEls = document.querySelectorAll('.nav-links a[href^="#"]');
 const navHIO = new IntersectionObserver(entries => {
   entries.forEach(e => {
     const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
@@ -154,34 +153,6 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }});
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* ----- Project filter ----- */
-const filterBtns = document.querySelectorAll('.filters button');
-const projs = document.querySelectorAll('.proj');
-const projEmpty = document.getElementById('projEmpty');
-filterBtns.forEach(b => b.addEventListener('click', () => {
-  filterBtns.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
-  b.classList.add('active'); b.setAttribute('aria-selected', 'true');
-  const f = b.dataset.filter;
-  let visible = 0;
-  projs.forEach(p => {
-    const show = f === 'all' || p.dataset.cat.split(' ').includes(f);
-    p.classList.toggle('hidden', !show);
-    if (show) visible++;
-  });
-  if (projEmpty) projEmpty.hidden = visible > 0;
-}));
-
-/* ----- View toggle ----- */
-const grid = document.getElementById('projectsGrid');
-document.getElementById('viewGrid').addEventListener('click', e => {
-  grid.classList.remove('list'); e.currentTarget.classList.add('active');
-  document.getElementById('viewList').classList.remove('active');
-});
-document.getElementById('viewList').addEventListener('click', e => {
-  grid.classList.add('list'); e.currentTarget.classList.add('active');
-  document.getElementById('viewGrid').classList.remove('active');
-});
 
 /* ----- Copy email ----- */
 function showToast(text) {
@@ -216,7 +187,6 @@ const cmdkItems = [
   { ic: '↓', label: 'Download Resume', action: () => { const a = document.createElement('a'); a.href = 'PranavPankhawala-Resume.pdf'; a.download = ''; a.click(); }, hint: 'pdf' },
   { ic: '◐', label: 'Toggle theme', action: () => themeBtn.click(), hint: '' },
   { ic: '?', label: 'Keyboard shortcuts', action: () => openHelp(), hint: '?' },
-  { ic: '>', label: 'Open terminal', action: () => openTerminal(), hint: '`' },
 ];
 function fuzzyMatch(q, s) {
   if (!q) return true;
@@ -240,7 +210,6 @@ function renderCmdk(q = '') {
 }
 function openCmdk() { cmdk.classList.add('open'); renderCmdk(); cmdkInput.value=''; cmdkTrap.activate(cmdkInput); }
 function closeCmdk() { cmdk.classList.remove('open'); cmdkTrap.deactivate(); }
-document.getElementById('cmdkBtn').addEventListener('click', openCmdk);
 cmdkInput.addEventListener('input', e => renderCmdk(e.target.value));
 function setCmdkActive(next) {
   cmdkList.querySelectorAll('.cmdk-item').forEach(el => {
@@ -266,10 +235,9 @@ window.addEventListener('keydown', e => {
   const editable = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement.isContentEditable;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdk(); }
   else if (e.key === 's' && !editable && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); openCmdk(); }
-  else if (e.key === '`' && !editable) { e.preventDefault(); openTerminal(); }
   else if (e.key === '?' && !editable) { e.preventDefault(); openHelp(); }
   else if (e.key === 'Escape') {
-    closeCmdk(); closeHelp(); closeTerminal(); closeNavMore();
+    closeCmdk(); closeHelp(); closeNavMore();
     navLinks.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     document.querySelectorAll('.proj.flipped').forEach(c => c.classList.remove('flipped'));
@@ -357,17 +325,7 @@ if (counterEls.length) {
   if (tickerEl) counterIO.observe(tickerEl);
 }
 
-/* ----- Impact strip counters ----- */
-const iCountEls = document.querySelectorAll('.icount[data-target]');
-if (iCountEls.length) {
-  const impactEl = document.querySelector('.impact-strip');
-  const impactIO = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) { iCountEls.forEach(animateCount); impactIO.disconnect(); }
-  }, { threshold: 0.4 });
-  if (impactEl) impactIO.observe(impactEl);
-}
-
-/* ----- Project cards: highlights (list view) + flip (grid view) -----
+/* ----- Project cards: highlights + flip -----
    Core identity (title, tags, label, badge, link) lives once in index.html —
    the source of truth for SEO/no-JS. projects.json supplies only the extra
    copy (plain-English blurb, meta line, code peek, highlights) that isn't
@@ -424,15 +382,11 @@ fetch('projects.json')
 
       const highlights = d.highlights || [];
 
-      // Populate list-view inline content (CSS hides these in grid)
+      // Front face shows the first two highlights; the back lists them all
       const ul = card.querySelector('.proj-highlights');
-      if (ul) ul.innerHTML = highlights.map(h => `<li>${escapeHTML(h)}</li>`).join('');
-      const linksEl = card.querySelector('.proj-links');
-      if (linksEl) linksEl.innerHTML = links.map(l =>
-        `<a href="${escapeHTML(l.href)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="font-size:12px;height:30px">${escapeHTML(l.label)}<svg class="i arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>`
-      ).join('');
+      if (ul && highlights.length) ul.innerHTML = highlights.slice(0, 2).map(h => `<li>${escapeHTML(h)}</li>`).join('');
 
-      // Build back face for grid flip
+      // Build back face
       const back = card.querySelector('.proj-back');
       if (back) {
         back.innerHTML = `
@@ -455,16 +409,14 @@ fetch('projects.json')
         });
       }
 
-      // Flip on click (or Enter/Space when the card itself has focus) — grid view only
+      // Flip on click (or Enter/Space when the card itself has focus)
       card.addEventListener('click', e => {
         if (e.target.closest('a, button')) return;
-        if (card.closest('.projects.list')) return;
         card.classList.toggle('flipped');
       });
       card.tabIndex = 0;
       card.addEventListener('keydown', e => {
         if (e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
-        if (card.closest('.projects.list')) return;
         e.preventDefault();
         card.classList.toggle('flipped');
       });
@@ -533,32 +485,6 @@ function openHelp() { helpModal.classList.add('open'); helpTrap.activate(); }
 function closeHelp() { helpModal.classList.remove('open'); helpTrap.deactivate(); }
 helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelp(); });
 
-/* ----- Magnetic buttons ----- */
-if (!reducedMotion) {
-  document.querySelectorAll('.btn-primary').forEach(btn => {
-    btn.addEventListener('mousemove', e => {
-      const r = btn.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
-    });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-  });
-}
-
-/* ----- Click ripple ----- */
-document.querySelectorAll('.btn-primary').forEach(btn => {
-  btn.addEventListener('click', e => {
-    const r = btn.getBoundingClientRect();
-    const size = Math.max(r.width, r.height) * 2;
-    const s = document.createElement('span');
-    s.className = 'ripple';
-    s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-    btn.appendChild(s);
-    s.addEventListener('animationend', () => s.remove());
-  });
-});
-
 /* ----- Section copy-link buttons ----- */
 document.querySelectorAll('section[id] .section-head .eyebrow').forEach(eyebrow => {
   const sectionId = eyebrow.closest('section[id]').id;
@@ -572,85 +498,6 @@ document.querySelectorAll('section[id] .section-head .eyebrow').forEach(eyebrow 
     try { await navigator.clipboard.writeText(url); showToast('Link copied'); } catch {}
   });
   eyebrow.appendChild(btn);
-});
-
-/* ----- Terminal easter egg ----- */
-const terminalBackdrop = document.getElementById('terminalBackdrop');
-const terminalBody = document.getElementById('terminalBody');
-const terminalInput = document.getElementById('terminalInput');
-const terminalTrap = makeFocusTrap(terminalBackdrop);
-const terminalCommands = {
-  help: () => [
-    { cls: 't-dim', text: 'Available commands:' },
-    { cls: 't-cmd', text: 'whoami    skills    projects    contact    clear    help' },
-  ],
-  whoami: () => [
-    { cls: '', text: 'Pranav Pankhawala' },
-    { cls: 't-dim', text: 'Machine Learning Engineer' },
-    { cls: 't-dim', text: 'Pune, India · Optimum Data Analytics' },
-  ],
-  skills: () => [
-    { cls: 't-dim', text: 'Top skills:' },
-    { cls: 't-cmd', text: 'Python · PyTorch · YOLO · OpenCV · OWASP · Kali Linux' },
-    { cls: 't-dim', text: 'Edge: Jetson Nano · Jetson AGX Xavier · Raspberry Pi' },
-  ],
-  contact: () => [
-    { cls: '', text: `Email    ${CONTACT.email}` },
-    { cls: '', text: `GitHub   ${CONTACT.githubHandle}` },
-    { cls: '', text: `LinkedIn ${CONTACT.linkedinHandle}` },
-  ],
-  projects: () => [
-    { cls: 't-dim', text: 'Featured projects:' },
-    { cls: 't-cmd', text: 'AI Surveillance · ML Network Security · Night Vision' },
-    { cls: 't-dim', text: 'Type "help" or scroll to #projects for details.' },
-  ],
-  clear: () => { terminalBody.innerHTML = ''; return []; },
-};
-function termPrint(lines) {
-  lines.forEach(({ cls, text }) => {
-    const d = document.createElement('div');
-    d.className = 't-line' + (cls ? ' ' + cls : '');
-    d.textContent = text;
-    terminalBody.appendChild(d);
-  });
-  terminalBody.scrollTop = terminalBody.scrollHeight;
-}
-let terminalArtShown = false;
-function openTerminal() {
-  terminalBackdrop.classList.add('open');
-  if (!terminalBody.children.length) {
-    termPrint([{ cls: 't-dim', text: 'Type help for available commands. Press Esc to close.' }]);
-  }
-  if (!terminalArtShown) {
-    terminalArtShown = true;
-    const art = [
-      '  ____  ____',
-      ' |  _ \\|  _ \\',
-      ' | |_) | |_) |',
-      ' |  __/|  __/',
-      ' |_|   |_|    pranavpankhawala.github.io',
-    ];
-    const div = document.createElement('div');
-    div.className = 't-line t-dim';
-    div.style.fontFamily = '"JetBrains Mono", monospace';
-    div.style.whiteSpace = 'pre';
-    div.textContent = art.join('\n');
-    terminalBody.insertBefore(div, terminalBody.firstChild);
-  }
-  terminalTrap.activate(terminalInput);
-}
-function closeTerminal() { terminalBackdrop.classList.remove('open'); terminalTrap.deactivate(); }
-document.getElementById('terminalClose').addEventListener('click', closeTerminal);
-terminalBackdrop.addEventListener('click', e => { if (e.target === terminalBackdrop) closeTerminal(); });
-terminalInput.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  const cmd = terminalInput.value.trim().toLowerCase();
-  terminalInput.value = '';
-  if (cmd) termPrint([{ cls: 't-ps', text: `% ${cmd}` }]);
-  if (!cmd) return;
-  const fn = terminalCommands[cmd];
-  if (fn) { const out = fn(); if (out.length) termPrint(out); }
-  else termPrint([{ cls: 't-err', text: `command not found: ${cmd}` }]);
 });
 
 /* ----- GitHub stats (repo count, stars, top languages, activity heatmap) -----
@@ -755,23 +602,6 @@ document.querySelectorAll('.tag[data-tooltip], .cert-card[data-tooltip]').forEac
 /* ----- Footer shortcut hint ----- */
 const footHint = document.getElementById('footShortcutHint');
 if (footHint) footHint.addEventListener('click', () => { if (typeof openHelp === 'function') openHelp(); });
-
-/* ----- Konami code easter egg ----- */
-(function() {
-  const SEQ = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-  let idx = 0;
-  document.addEventListener('keydown', e => {
-    if (e.key === SEQ[idx]) {
-      idx++;
-      if (idx === SEQ.length) {
-        idx = 0;
-        showToast('↑↑↓↓←→←→BA — cheat code activated 🎮');
-        document.body.classList.add('konami');
-        setTimeout(() => document.body.classList.remove('konami'), 3000);
-      }
-    } else { idx = 0; }
-  });
-})();
 
 /* ----- Service Worker registration ----- */
 if ('serviceWorker' in navigator) {

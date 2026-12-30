@@ -23,8 +23,9 @@
   }
   setTheme(localStorage.getItem('pp-theme') || autoTheme());
 
+  // Anything else (e.g. a palette that no longer exists) falls back to the default, Forest
   const savedPalette = localStorage.getItem('pp-palette');
-  if (savedPalette && savedPalette !== 'forest') document.documentElement.setAttribute('data-palette', savedPalette);
+  if (['slate', 'mono'].includes(savedPalette)) document.documentElement.setAttribute('data-palette', savedPalette);
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
